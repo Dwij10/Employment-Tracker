@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Stored Employment Info</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-600 dark:bg-blue-800 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="{% static 'images/Lj.png' %}" alt="Logo" class="h-20 w-20">
+            <a href="{% url 'tracker:home' %}" class="text-2xl font-bold">Employment Tracker</a>
+            <div class="space-x-4 flex items-center">
+                <a href="{% url 'tracker:home' %}" class="hover:text-yellow-400 dark:hover:text-yellow-600">Home</a>
+                <a href="{% url 'tracker:update_employment' %}" class="hover:text-yellow-400 dark:hover:text-yellow-600">Update Info</a>
+                <a href="{% url 'tracker:change_password' %}" class="hover:text-yellow-400 dark:hover:text-yellow-600">Change Password</a>
+                <a href="{% url 'tracker:logout' %}" class="hover:text-yellow-400 dark:hover:text-yellow-600">Logout</a>
+                <button id="dark-mode-toggle" class="btn bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800 px-3 py-1 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600">Dark Mode</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-6">
+        <h1 class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-6">Your Stored Employment Info</h1>
+
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="bg-green-500 dark:bg-green-600 text-white p-4 rounded-lg shadow-md mb-2">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if rows %}
+            <a href="{% url 'tracker:view_csv' %}?download=true" class="btn bg-blue-600 dark:bg-blue-800 text-white px-4 py-2 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600 mb-4 inline-block">Download CSV</a>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white dark:bg-gray-800 shadow-md rounded-lg">
+                    <thead class="bg-blue-600 dark:bg-blue-800 text-white">
+                        <tr>
+                            {% for header in headers %}
+                                <th class="py-3 px-4 text-left">{{ header | title }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr class="hover:bg-gray-200 dark:hover:bg-gray-700">
+                                {% for col in row %}
+                                    <td class="py-3 px-4 border-b border-gray-200 dark:border-gray-700">{{ col }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-gray-600 dark:text-gray-400">No employment data saved yet.</p>
+        {% endif %}
+
+        <div class="mt-6 space-x-4">
+            <a href="{% url 'tracker:update_employment' %}" class="btn bg-blue-600 dark:bg-blue-800 text-white px-4 py-2 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600 mb-4 inline-block">Update Info</a>
+            <a href="{% url 'tracker:home' %}" class="btn bg-blue-600 dark:bg-blue-800 text-white px-4 py-2 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600 mb-4 inline-block">Home</a>
+
+            <!-- <a href="{% url 'tracker:update_employment' %}" class="btn text-blue-600 dark:text-blue-400 hover:text-yellow-400 dark:hover:text-yellow-600">Update Info</a> -->
+            <!-- <a href="{% url 'tracker:home' %}" class="btn text-blue-600 dark:text-blue-400 hover:text-yellow-400 dark:hover:text-yellow-600">Home</a> -->
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

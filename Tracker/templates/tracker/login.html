@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans">
+        <nav class="bg-blue-600 dark:bg-blue-800 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="{% static 'images/Lj.png' %}" alt="Logo" class="h-20 w-20"> 
+            <a href="{% url 'tracker:home' %}" class="text-2xl font-bold">LJ University</a>
+            <div class="space-x-4 flex items-center">
+                <button id="dark-mode-toggle" class="btn bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800 px-3 py-1 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600">Dark Mode</button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <div class="container mx-auto p-6 flex items-center justify-center min-h-screen">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md max-w-md w-full">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-bold text-blue-600 dark:text-blue-400">User Login</h1>
+                <!-- <button id="dark-mode-toggle" class="btn bg-gray-700 dark:bg-gray-200 text-white dark:text-gray-800 px-3 py-1 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600">Dark Mode</button> -->
+            </div>
+
+            {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                        <div class="bg-red-500 dark:bg-red-600 text-white p-4 rounded-lg shadow-md mb-2">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="enrollment_no" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Enrollment Number</label>
+                    <input type="text" name="enrollment_no" id="enrollment_no" required class="mt-1 block w-full p-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-blue-600 dark:focus:border-blue-400">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                    <input type="password" name="password" id="password" required class="mt-1 block w-full p-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-blue-600 dark:focus:border-blue-400">
+                </div>
+                {% if request.GET.next %}
+                    <input type="hidden" name="next" value="{{ request.GET.next }}">
+                {% endif %}
+                <button type="submit" data-original-text="Login" class="btn w-full bg-blue-600 dark:bg-blue-800 text-white py-2 rounded-lg hover:bg-yellow-400 dark:hover:bg-yellow-600">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
